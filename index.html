@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Ziyan Wang">
+    <title>Somewhere in Between | Ziyan Wang</title>
+    <link rel="icon" href="images/camera.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="sunset.js" defer></script>
+  </head>
+  <body id="top">
+    <!-- AI assistance, records 05-09. Codex suggested a sequence for my
+         photographs, converted the local images to 1x and 2x JPEGs, and
+         adapted the shared page structure and the album design I chose.
+         Codex drafted this HTML scaffold and the CSS for the shared layout. -->
+    <a class="skip" href="#main-content">Skip to content</a>
+    <div id="container">
+      <header>
+        <a class="brand" href="index.html">
+          <img src="images/camera.svg" width="44" height="37" alt="">
+          Ziyan Wang
+        </a>
+        <nav aria-label="Chapters">
+          <a href="index.html#city" aria-current="page">The City</a>
+          <a href="up-north.html">Up North</a>
+          <a href="farther-out.html">Farther Out</a>
+        </nav>
+      </header>
+      <main id="main-content">
+        <!-- Codex, record 08. The cover uses the selected album mockup and its
+             camera illustration. The two prints are links to their chapters.
+             Record 19. Codex clarified the semester, marked both links and
+             helped defer loading photos farther down the page. -->
+        <section class="cover">
+          <div class="hero">
+            <div class="intro">
+              <p class="tag">Fall 2026 &nbsp; / &nbsp; A photo diary</p>
+              <h1>Somewhere<br><em>in</em> Between</h1>
+              <p class="summary">My first semester in New York, with weekends up north and a road trip out west.</p>
+              <a class="open" href="#city">Open album <span aria-hidden="true">&#10230;</span></a>
+            </div>
+            <div class="prints">
+              <img class="behind" src="images/leaves.jpg"
+                   srcset="images/leaves@2x.jpg 2x"
+                   width="624" height="832"
+                   alt="">
+              <a class="lake" href="up-north.html#lake">
+                <img src="images/lake.jpg"
+                     srcset="images/lake@2x.jpg 2x"
+                     width="624" height="832"
+                     alt="Go to the Catskills lake in Up North.">
+                <span>October 10, 2026</span>
+                <i class="print-arrow" aria-hidden="true">&#8599;</i>
+              </a>
+              <a class="road" href="farther-out.html#monument-valley">
+                <img src="images/monument-valley.jpg"
+                     srcset="images/monument-valley@2x.jpg 2x"
+                     width="624" height="832"
+                     alt="Open the road trip story in Farther Out.">
+                <span>Monument Valley</span>
+                <i class="print-arrow" aria-hidden="true">&#8599;</i>
+              </a>
+              <svg viewBox="0 0 55 54" width="55" height="54" aria-hidden="true">
+                <path d="M7 29Q11 17 12 6m6 29C25 25 31 18 38 13M24 45l25-5"
+                      stroke="currentColor" stroke-width="3.1" stroke-linecap="round" fill="none"/>
+              </svg>
+            </div>
+          </div>
+          <nav aria-label="Open a chapter" class="contents">
+            <a href="index.html#city">
+              <img src="images/manhattan.jpg"
+                   srcset="images/manhattan@2x.jpg 2x"
+                   width="960" height="720"
+                   alt="">
+              <span><small>Chapter 01</small>The City</span>
+              <span class="arrow" aria-hidden="true">&#8599;</span>
+            </a>
+            <a href="up-north.html">
+              <img src="images/autumn.jpg"
+                   srcset="images/autumn@2x.jpg 2x"
+                   width="624" height="832"
+                   alt="">
+              <span><small>Chapter 02</small>Up North</span>
+              <span class="arrow" aria-hidden="true">&#8599;</span>
+            </a>
+            <a href="farther-out.html">
+              <img src="images/twilight.jpg"
+                   srcset="images/twilight@2x.jpg 2x"
+                   width="960" height="720"
+                   alt="">
+              <span><small>Chapter 03</small>Farther Out</span>
+              <span class="arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </nav>
+        </section>
+
+        <section class="spread" id="city">
+          <figure>
+            <a href="images/lunch@2x.jpg">
+              <img src="images/lunch.jpg" loading="lazy"
+                   srcset="images/lunch@2x.jpg 2x"
+                   width="624" height="832"
+                   alt="Two lobster rolls against the blue water and the New York skyline.">
+            </a>
+            <figcaption>October 3, 2026</figcaption>
+          </figure>
+          <div class="story">
+            <p class="tag">Chapter 01 &nbsp; / &nbsp; New York</p>
+            <h2>The City</h2>
+            <p>Two lobster rolls by the water, with the New York skyline just behind them.</p>
+            <p>When I look through my photos, I want to remember afternoons like this one, too.</p>
+            <a class="read-on" href="#sunset">Two days later, by the river &nbsp; &#8595;</a>
+          </div>
+        </section>
+
+        <!-- Records 10 and 11b. I wanted to compare the light at different times.
+             Codex drafted the photo controls and video markup and made the
+             nine-second silent clip from my three river photographs.
+             Record 19. Codex helped label the time buttons and their selected
+             state, describe the silent clip, announce caption changes and
+             defer video loading. -->
+        <section class="spread river" id="sunset">
+          <div class="river-heading">
+            <p class="tag"><time datetime="2026-10-05">October 5, 2026</time> &nbsp; / &nbsp; New York</p>
+            <h2>Eight minutes<br> by the <em>river</em></h2>
+          </div>
+
+          <figure id="river-frame">
+            <a id="river-photo" href="images/river-1801@2x.jpg" hidden>
+              <img id="river-image" src="images/river-1801.jpg" loading="lazy"
+                   srcset="images/river-1801@2x.jpg 2x"
+                   width="624" height="832"
+                   alt="A thin streak of sunlight crosses the water beside a pier.">
+            </a>
+            <video id="river-video" width="864" height="1152" controls muted
+                   playsinline preload="none" poster="images/river-1801.jpg"
+                   aria-label="Three views of the river at sunset"
+                   aria-describedby="river-description"
+                   src="media/river.mp4">
+              <a href="media/river.mp4">Download the silent video (0.90 MB)</a>
+            </video>
+            <span id="river-description" hidden>
+              At 6:01 PM, sunlight crosses the water beside a pier. At 6:05 PM,
+              the sun flares between two buildings. At 6:09 PM, the skyline
+              is dark and the clouds have a golden edge.
+            </span>
+            <figcaption id="river-caption" aria-live="polite" aria-atomic="true">Three views of the river</figcaption>
+          </figure>
+
+          <div class="river-controls">
+            <div id="time-picker" hidden>
+              <p>Pick a time to compare the light.</p>
+              <div class="times" role="group" aria-label="Sunset times">
+                <button id="btn-1801" type="button" aria-pressed="true"
+                        aria-controls="river-frame">
+                  <img src="images/river-1801.jpg" loading="lazy" srcset="images/river-1801@2x.jpg 2x"
+                       width="624" height="832" alt="">
+                  <span>6:01 PM</span>
+                </button>
+                <button id="btn-1805" type="button" aria-pressed="false"
+                        aria-controls="river-frame">
+                  <img src="images/river-1805.jpg" loading="lazy" srcset="images/river-1805@2x.jpg 2x"
+                       width="624" height="832" alt="">
+                  <span>6:05 PM</span>
+                </button>
+                <button id="btn-1809" type="button" aria-pressed="false"
+                        aria-controls="river-frame">
+                  <img src="images/river-1809.jpg" loading="lazy" srcset="images/river-1809@2x.jpg 2x"
+                       width="624" height="832" alt="">
+                  <span>6:09 PM</span>
+                </button>
+              </div>
+              <button id="play-river" class="watch" type="button" aria-controls="river-frame">
+                <span id="play-icon" aria-hidden="true">&#9654;</span>
+                <span id="play-text">Play all three &middot; 9 sec</span>
+              </button>
+            </div>
+            <noscript>
+              <p>Watch the nine-second silent video or open the photos individually.</p>
+              <p class="time-links">
+                <a href="images/river-1801@2x.jpg">6:01 PM</a>
+                <a href="images/river-1805@2x.jpg">6:05 PM</a>
+                <a href="images/river-1809@2x.jpg">6:09 PM</a>
+              </p>
+            </noscript>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <a href="#top">↑ &nbsp; Back to top</a>
+        <span>Fall 2026</span>
+        <a href="up-north.html">Up North &nbsp; →</a>
+      </footer>
+    </div>
+    <!-- Wireframes, record 13. I worked with Google Gemini on the wireframe for this page.
+         Codex prepared the desktop and mobile layout reference from the working site. -->
+  </body>
+</html>
