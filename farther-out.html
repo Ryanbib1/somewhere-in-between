@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Ziyan Wang">
+    <title>Farther Out | Somewhere in Between</title>
+    <link rel="icon" href="images/camera.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body id="top">
+    <!-- AI assistance, records 05-09. Codex suggested a sequence for my
+         photographs, converted the local images to 1x and 2x JPEGs, and
+         adapted the shared page structure and the album design I chose.
+         Codex drafted this HTML scaffold and the CSS for the shared layout. -->
+    <a class="skip" href="#main-content">Skip to content</a>
+    <div id="container">
+      <header>
+        <a class="brand" href="index.html">
+          <img src="images/camera.svg" width="44" height="37" alt="">
+          Ziyan Wang
+        </a>
+        <nav aria-label="Chapters">
+          <a href="index.html#city">The City</a>
+          <a href="up-north.html">Up North</a>
+          <a href="farther-out.html" aria-current="page">Farther Out</a>
+        </nav>
+      </header>
+      <main id="main-content">
+        <!-- Record 07. I described waiting for my turn at Monument Valley
+             in Chinese. Codex suggested the heading and helped translate
+             my memory into English. -->
+        <article class="spread" id="monument-valley">
+          <figure>
+            <a href="images/monument-valley@2x.jpg">
+              <img src="images/monument-valley.jpg"
+                   srcset="images/monument-valley@2x.jpg 2x"
+                   width="624" height="832"
+                   alt="A runner in a white jacket with the long road to Monument Valley behind him.">
+            </a>
+            <figcaption>Monument Valley</figcaption>
+          </figure>
+          <div class="story">
+            <p class="tag">Chapter 03 &nbsp; / &nbsp; Farther Out</p>
+            <h1>My turn<br> to <em>run</em></h1>
+            <!-- AI assistance, December 21. I chose to pair my photograph with
+                 the movie scene. Codex suggested this wording, found the still
+                 on /Film and added the smaller print and its source link. -->
+            <p>This is where Forrest Gump stopped running.</p>
+            <p>I was still waiting for my turn.</p>
+            <p>Everyone lined up patiently to recreate the same scene. When it was finally my turn, I couldn’t stop smiling.</p>
+            <figure class="film-print">
+              <a href="images/forrest-gump@2x.jpg" aria-label="Enlarge the Forrest Gump film still">
+                <img src="images/forrest-gump.jpg"
+                     srcset="images/forrest-gump@2x.jpg 2x"
+                     width="390" height="219"
+                     alt="Forrest Gump in a red cap leads a group of runners along the same road in Monument Valley.">
+              </a>
+              <figcaption>
+                <a class="film-credit" href="https://www.slashfilm.com/1578898/tom-hanks-classic-forrest-gump-scene-funded-own-money/" rel="noreferrer">
+                  <cite>Forrest Gump</cite> (1994)
+                  <small>Paramount Pictures · <span>via /Film <span aria-hidden="true">↗</span></span></small>
+                </a>
+              </figcaption>
+            </figure>
+          </div>
+        </article>
+      </main>
+      <footer>
+        <a href="#top">↑ &nbsp; Back to top</a>
+        <span>Fall 2026</span>
+        <a href="index.html">Album cover &nbsp; →</a>
+      </footer>
+    </div>
+    <!-- Wireframes, record 13. I worked with Google Gemini on the wireframe for this page.
+         Codex prepared the desktop and mobile layout reference from the working site. -->
+  </body>
+</html>

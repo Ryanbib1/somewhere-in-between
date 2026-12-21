@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Ziyan Wang">
+    <title>Up North | Somewhere in Between</title>
+    <link rel="icon" href="images/camera.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body id="top">
+    <!-- AI assistance, records 05-09. Codex suggested a sequence for my
+         photographs, converted the local images to 1x and 2x JPEGs, and
+         adapted the shared page structure and the album design I chose.
+         Codex drafted this HTML scaffold and the CSS for the shared layout. -->
+    <a class="skip" href="#main-content">Skip to content</a>
+    <div id="container">
+      <header>
+        <a class="brand" href="index.html">
+          <img src="images/camera.svg" width="44" height="37" alt="">
+          Ziyan Wang
+        </a>
+        <nav aria-label="Chapters">
+          <a href="index.html#city">The City</a>
+          <a href="up-north.html" aria-current="page">Up North</a>
+          <a href="farther-out.html">Farther Out</a>
+        </nav>
+      </header>
+      <main id="main-content">
+        <!-- Record 09b. I wrote the Exit 34A story in Chinese. Codex condensed
+             and translated these excerpts, matched my images by capture time
+             and helped format this reading copy. My original is in my notes.
+             Record 19. Codex added lazy loading to the photos below Echo Lake. -->
+        <article>
+          <div class="spread">
+            <figure>
+              <a href="images/mountains@2x.jpg">
+                <img src="images/mountains.jpg"
+                     srcset="images/mountains@2x.jpg 2x"
+                     width="624" height="832"
+                     alt="Echo Lake and the curving road below Artists Bluff, with low clouds over the mountains.">
+              </a>
+              <figcaption>Echo Lake · 2:22 PM</figcaption>
+            </figure>
+            <div class="story">
+              <p class="tag">Chapter 02 &nbsp; / &nbsp; Up North</p>
+              <h1>Exit <em>34A</em></h1>
+              <p class="place">White Mountains, NH &nbsp; · &nbsp; <time datetime="2026-10-17">October 17, 2026</time></p>
+              <p>I’m an ENFP who loves the idea of being spontaneous. I also like to plan every minute of a trip. I even asked Gemini to help me plan this one.</p>
+              <p>Our first hike, up Artists Bluff, was much shorter than I expected. Back in the car, I was already worried about how to fill the rest of the afternoon.</p>
+              <p>We had no signal, so we went looking for a gas station where I could look things up. We meant to take Exit 34B. We took 34A.</p>
+              <a class="read-on" href="#ten-minutes">Ten minutes, I thought &nbsp; ↓</a>
+            </div>
+          </div>
+
+          <section class="spread alternate" id="ten-minutes">
+            <figure>
+              <a href="images/trail@2x.jpg">
+                <img src="images/trail.jpg" loading="lazy"
+                     srcset="images/trail@2x.jpg 2x"
+                     width="624" height="832"
+                     alt="Two friends look down at the camera under a canopy of fall leaves.">
+              </a>
+              <figcaption>Under the trees · 3:13 PM</figcaption>
+            </figure>
+            <div class="story">
+              <p class="tag">Mt. Pemigewasset Trail</p>
+              <h2>“We’re here anyway.”</h2>
+              <p>There was a trail sign by the exit. I’d never heard of the place. I was ready to leave, but one of my friends said we might as well take a look.</p>
+              <p>I figured we’d walk for ten minutes, take a picture, then turn around and go find a signal.</p>
+              <p>A hiker on her way down pulled out her phone and showed us the view from the top. There was even a little snow on the distant peaks. All four of us wanted to go.</p>
+            </div>
+          </section>
+
+          <section class="spread" id="summit">
+            <figure>
+              <a href="images/summit@2x.jpg">
+                <img src="images/summit.jpg" loading="lazy"
+                     srcset="images/summit@2x.jpg 2x"
+                     width="960" height="720"
+                     alt="Four friends on the windy summit of Mount Pemigewasset above orange and gold trees.">
+              </a>
+              <figcaption>The four of us · 4:31 PM</figcaption>
+            </figure>
+            <div class="story">
+              <p class="tag">Mount Pemigewasset</p>
+              <h2>We’d seen this view before.</h2>
+              <p>I can’t remember if we walked for an hour and a half or two hours. I remember the big slab of granite, the pine tree at the edge and the road winding through the valley below.</p>
+              <p>Then it clicked. A friend had sent a video to our group chat a few days earlier. The only clue was “White Mountain Highway.” None of us knew where it was filmed. Now we were standing in the exact same spot.</p>
+              <p>What meant the most to me was having three friends who’d take a wrong turn with me and laugh about it at the top.</p>
+              <blockquote>Sometimes, the wrong turn leads to the right place.</blockquote>
+            </div>
+          </section>
+        </article>
+
+        <aside class="spread alternate" id="lake">
+          <figure>
+            <a href="images/lake@2x.jpg">
+              <img src="images/lake.jpg" loading="lazy"
+                   srcset="images/lake@2x.jpg 2x"
+                   width="624" height="832"
+                   alt="A camera rests beside a person looking across still water at dusk.">
+            </a>
+            <figcaption>October 10, 2026</figcaption>
+          </figure>
+          <div class="story">
+            <p class="tag">The Catskills &nbsp; / &nbsp; October 10</p>
+            <h2>A week earlier</h2>
+            <a class="read-on" href="#top">Read the story of Exit 34A &nbsp; ↑</a>
+          </div>
+        </aside>
+      </main>
+      <footer>
+        <a href="#top">↑ &nbsp; Back to top</a>
+        <span>Fall 2026</span>
+        <a href="farther-out.html">Farther Out &nbsp; →</a>
+      </footer>
+    </div>
+    <!-- Wireframes, record 13. I worked with Google Gemini on the wireframe for this page.
+         Codex prepared the desktop and mobile layout reference from the working site. -->
+  </body>
+</html>

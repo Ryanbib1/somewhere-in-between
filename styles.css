@@ -1,0 +1,1116 @@
+/* AI assistance, records 08 and 10. Codex drafted the shared CSS,
+   including Flexbox navigation, two-column story grids, the overlapping
+   cover photos and responsive rules for smaller screens.
+   The local fonts and their SIL Open Font Licenses are in fonts/.
+   Record 19. Codex helped with keyboard focus, reduced motion, cover links,
+   large text and fitting the sunset controls on smaller screens. */
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("fonts/newsreader-latin-standard-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("fonts/newsreader-latin-standard-italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("fonts/figtree-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Caveat";
+  src: url("fonts/caveat-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #f6f3ea;
+  color: #25241e;
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+#container {
+  width: 88%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+h1, h2, p, figure, blockquote {
+  margin: 0;
+}
+
+h1, h2 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 4.5rem;
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+h1 em, h2 em {
+  font-weight: 400;
+  font-style: italic;
+  color: #a83a20;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Four link states */
+a:link {
+  color: #25241e;
+  text-decoration: none;
+}
+
+a:visited {
+  color: #25241e;
+}
+
+a:hover {
+  color: #a83a20;
+}
+
+a:active {
+  color: #6b210e;
+}
+
+a:focus-visible,
+button:focus-visible,
+video:focus-visible {
+  outline: 3px solid #a83a20;
+  outline-offset: 4px;
+}
+
+.skip {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 5;
+}
+
+.skip:focus {
+  top: 16px;
+  padding: 10px 14px;
+  background-color: #ffffff;
+}
+
+/* Header, navigation, and footer (Flexbox) */
+header,
+header nav,
+.brand,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header {
+  min-height: 86px;
+  border-bottom: 1px solid #c8c4b8;
+  gap: 16px;
+}
+
+.brand {
+  font-family: "Caveat", "Bradley Hand", cursive;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1;
+  gap: 12px;
+}
+
+.brand img {
+  width: 41px;
+  transform: rotate(-6deg);
+}
+
+header nav {
+  gap: 40px;
+}
+
+header nav a,
+footer a,
+.read-on {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.97rem;
+  font-weight: 500;
+}
+
+header a[aria-current="page"] {
+  color: #a83a20;
+  text-decoration: underline;
+  text-underline-offset: 7px;
+  text-decoration-thickness: 1.5px;
+}
+
+.tag,
+.contents small,
+footer span {
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #a83a20;
+}
+
+.tag::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 14px;
+  width: 33px;
+  border-bottom: 1px solid #a83a20;
+}
+
+/* Cover section (CSS Grid) */
+.cover {
+  display: grid;
+  min-height: calc(100vh - 86px);
+  grid-template-rows: 1fr auto;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+  padding: 64px 0;
+}
+
+.intro {
+  padding-left: 3%;
+}
+
+.intro h1 {
+  font-size: min(6.4rem, 8.1vw);
+  line-height: 0.95;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  margin: 34px 0 20px;
+}
+
+.summary {
+  font-size: 1.2rem;
+  max-width: 21em;
+  text-wrap: balance;
+  color: #575449;
+}
+
+a.open {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 24px;
+  min-height: 50px;
+  margin-top: 30px;
+  border-radius: 3px;
+  background-color: #25241e;
+  color: #ffffff;
+  font-weight: 600;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.open span {
+  font-family: Georgia, serif;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+a.open:hover {
+  background-color: #a83a20;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+a.open:active {
+  background-color: #79240e;
+  color: #ffffff;
+  transform: translateY(0);
+}
+
+/* Stacked polaroid prints on the cover */
+.prints {
+  width: 340px;
+  max-width: 78%;
+  margin: 0 auto;
+  position: relative;
+  left: 2%;
+  aspect-ratio: 1 / 1.38;
+}
+
+.prints a,
+.behind,
+figure {
+  display: block;
+  background-color: #fffef9;
+  box-shadow: 0 2px 6px rgba(37, 23, 0, 0.14), 0 18px 28px rgba(44, 26, 18, 0.16);
+}
+
+.prints a,
+.behind {
+  position: absolute;
+  padding: 12px;
+  transition: transform 0.3s;
+}
+
+.behind {
+  width: 90%;
+  height: 90%;
+  right: -8%;
+  top: 6%;
+  transform: rotate(13deg);
+}
+
+.lake {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: rotate(4deg);
+}
+
+.lake:hover {
+  transform: rotate(2deg) translateY(-4px);
+}
+
+.lake::before {
+  content: "";
+  position: absolute;
+  width: 38%;
+  height: 32px;
+  top: -11px;
+  left: 31%;
+  background-color: rgba(222, 203, 158, 0.72);
+  transform: rotate(-9deg);
+}
+
+.prints span {
+  display: block;
+  padding-left: 34%;
+  padding-right: 3%;
+  text-align: right;
+  font-family: "Caveat", "Arial Narrow", Arial, sans-serif;
+  font-size-adjust: 0.36;
+  font-size: min(1.4rem, 23px);
+  font-weight: 500;
+  line-height: 1.6;
+  transform: rotate(-1.5deg);
+}
+
+.prints .road {
+  width: 50%;
+  padding: 8px 8px 4px;
+  left: -21%;
+  bottom: -4px;
+  transform: rotate(-10deg);
+}
+
+.road img {
+  aspect-ratio: 4 / 4.85;
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+
+.road span {
+  padding-left: 0;
+  padding-right: 0;
+  text-align: center;
+  font-size: min(1.15rem, 18px);
+  line-height: 1.75;
+}
+
+.road:hover {
+  transform: rotate(-6deg) translateY(-6px);
+}
+
+/* The two linked prints use the same arrow as the chapter links. */
+.print-arrow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1.45em;
+  height: 1.45em;
+  border-bottom-left-radius: 3px;
+  text-align: center;
+  background: #fffef9;
+  font: 18px/1.45 Arial, sans-serif;
+  color: #a83a20;
+}
+
+.road .print-arrow {
+  font-size: 15px;
+}
+
+.prints svg {
+  position: absolute;
+  width: 14%;
+  height: auto;
+  top: -6%;
+  right: -15%;
+  color: #a83a20;
+}
+
+/* Chapter contents bar (CSS Grid) */
+.contents {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  min-height: 160px;
+  border-top: 1px solid #c8c4b8;
+  padding: 22px 0;
+}
+
+.contents a {
+  display: flex;
+  align-items: center;
+  gap: min(1.25vw, 20px);
+  font-family: "Newsreader", Georgia, serif;
+  font-size: min(2rem, 2.2vw);
+  font-weight: 400;
+  line-height: 1;
+  padding: 0 min(1.5vw, 24px);
+}
+
+.contents a:first-child {
+  padding-left: 0;
+}
+
+.contents a:last-child {
+  padding-right: 0;
+}
+
+.contents a + a {
+  border-left: 1px solid #c8c4b8;
+}
+
+.contents small {
+  display: block;
+  margin-bottom: 9px;
+  font-size: min(0.7rem, 1.25vw);
+}
+
+.contents img {
+  width: min(7.6vw, 112px);
+  aspect-ratio: 1.35;
+  object-fit: cover;
+}
+
+.arrow {
+  margin-left: auto;
+  font-family: Arial, sans-serif;
+  font-size: min(1.4rem, 24px);
+  transition: transform 0.2s;
+}
+
+.contents a:hover .arrow {
+  transform: translate(3px, -3px);
+}
+
+/* Story spreads (2-column Grid on desktop) */
+.spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 80px;
+  padding: 80px 4%;
+}
+
+main > .spread,
+article > .spread:first-child {
+  min-height: calc(100vh - 200px);
+}
+
+.spread + .spread,
+.cover + .spread,
+aside.spread {
+  border-top: 1px solid #c8c4b8;
+}
+
+figure {
+  width: 100%;
+  max-width: 500px;
+  padding: 13px 13px 0;
+  margin: 0 auto;
+}
+
+#summit figure {
+  max-width: none;
+}
+
+figure a {
+  display: block;
+  cursor: zoom-in;
+}
+
+figcaption {
+  font-family: "Caveat", "Arial Narrow", Arial, sans-serif;
+  font-size-adjust: 0.36;
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.3;
+  padding: 10px 5px;
+}
+
+.alternate figure {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.story {
+  max-width: 34rem;
+}
+
+.story h1,
+.story h2 {
+  margin: 24px 0 20px;
+}
+
+.story h2 {
+  font-size: 4rem;
+}
+
+.story p:not(.tag) {
+  font-size: 1.18rem;
+  line-height: 1.58;
+  margin: 0.85em 0;
+}
+
+.story p.place {
+  font-size: 0.96rem;
+  color: #575449;
+}
+
+/* AI assistance, December 21. Codex styled the small film still below
+   my story and reused the paper tape detail from the album cover. */
+#monument-valley .story p {
+  text-wrap: pretty;
+}
+
+.film-print {
+  position: relative;
+  width: min(17.5rem, 82%);
+  margin: 2.25rem 0 0.5rem 0.4rem;
+  padding: 8px 8px 0;
+  transform: rotate(2deg);
+  box-shadow: 0 2px 5px rgba(37, 23, 0, 0.12), 0 9px 16px rgba(44, 26, 18, 0.11);
+}
+
+.film-print::before {
+  content: "";
+  position: absolute;
+  width: 33%;
+  height: 21px;
+  left: 34%;
+  top: -10px;
+  background-color: rgba(222, 203, 158, 0.72);
+  transform: rotate(-6deg);
+  pointer-events: none;
+}
+
+.film-print figcaption {
+  padding: 7px 0 5px;
+  text-align: center;
+  font-size: 1.3rem;
+  line-height: 1.1;
+  font-size-adjust: none;
+}
+
+.film-print cite {
+  font-style: normal;
+}
+
+.film-print .film-credit {
+  cursor: pointer;
+}
+
+.film-credit small {
+  display: block;
+  padding: 6px 0;
+  font: 500 0.83rem/1.35 "Figtree", Arial, sans-serif;
+  color: #575449;
+}
+
+.film-credit small > span {
+  white-space: nowrap;
+  color: #a83a20;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.film-credit:hover small > span {
+  color: #25241e;
+}
+
+time {
+  white-space: nowrap;
+}
+
+blockquote {
+  color: #a83a20;
+  font-family: "Caveat", "Bradley Hand", cursive;
+  font-size: 1.85rem;
+  font-weight: 500;
+  line-height: 1.25;
+  margin-top: 1em;
+}
+
+a.read-on {
+  color: #a83a20;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+a.read-on:hover {
+  color: #25241e;
+}
+
+footer {
+  border-top: 1px solid #c8c4b8;
+  min-height: 112px;
+  gap: 12px;
+}
+
+footer span {
+  color: #575449;
+}
+
+/* Interactive river sunset section */
+.river {
+  grid-template-rows: 1fr 1fr;
+  row-gap: 20px;
+}
+
+.river-heading {
+  align-self: end;
+}
+
+.river-heading h2 {
+  font-size: 4.4rem;
+  margin-top: 24px;
+}
+
+#river-frame {
+  grid-row: 1 / 3;
+  grid-column: 2;
+}
+
+#river-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-color: #25241e;
+}
+
+#river-frame [hidden] {
+  display: none;
+}
+
+.river-controls {
+  align-self: start;
+}
+
+.river-controls p {
+  font-size: 1.1rem;
+}
+
+.times,
+.time-links {
+  display: flex;
+  gap: 16px;
+  max-width: 390px;
+  margin: 24px 0 20px;
+}
+
+.river button {
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+  background: none;
+  color: #25241e;
+  cursor: pointer;
+  padding: 0;
+  border: none;
+}
+
+.times button {
+  flex: 1;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 7px;
+}
+
+.times img {
+  aspect-ratio: 1.38;
+  object-fit: cover;
+  object-position: center 59%;
+  margin-bottom: 10px;
+}
+
+.times button[aria-pressed="true"] {
+  border-color: #a83a20;
+  color: #a83a20;
+}
+
+.times button[aria-pressed="true"] img {
+  outline: 2px solid #a83a20;
+  outline-offset: 2px;
+}
+
+.river button:hover,
+.time-links a {
+  color: #a83a20;
+}
+
+.river button:active {
+  color: #69210e;
+}
+
+.watch {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.watch span:first-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #25241e;
+  color: #ffffff;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-family: Arial, sans-serif;
+  font-size: 0.9rem;
+}
+
+.watch:hover span:first-child {
+  background-color: #a83a20;
+}
+
+.time-links a {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* Leave the chapter links in view on shorter laptop screens. */
+@media (max-height: 850px) {
+  .hero {
+    padding: 5vh 0;
+  }
+
+  .prints {
+    width: clamp(264px, 40vh, 340px);
+  }
+
+  .contents {
+    min-height: max(116px, 16vh);
+    padding: 16px 0;
+  }
+}
+
+/* Keep the two Monument Valley prints and their captions in view on laptops. */
+@media (min-width: 861px) and (min-height: 501px) and (max-height: 880px) {
+  #monument-valley {
+    padding-block: 4.5vh;
+  }
+
+  #monument-valley > figure {
+    max-width: clamp(390px, 58vh, 500px);
+  }
+
+  #monument-valley h1 {
+    font-size: clamp(3.25rem, 8vh, 4.5rem);
+    margin-block: 18px;
+  }
+
+  #monument-valley .story p:not(.tag) {
+    font-size: 1.125rem;
+  }
+
+  .film-print {
+    width: clamp(245px, 35vh, 280px);
+  }
+}
+
+/* Small laptops and landscape tablets */
+@media (max-width: 1180px) {
+  #container {
+    width: 92%;
+  }
+
+  .hero {
+    gap: 40px;
+    padding: min(5vh, 52px) 0;
+  }
+
+  .intro {
+    padding-left: 0;
+  }
+
+  .intro h1 {
+    font-size: min(4.8rem, 8.3vw);
+  }
+
+  .summary {
+    font-size: 1.08rem;
+  }
+
+  .prints {
+    width: 260px;
+    left: 0;
+  }
+
+  .prints a,
+  .behind {
+    padding: 9px;
+  }
+
+  .prints span {
+    font-size: min(1.15rem, 19px);
+  }
+
+  .prints .road {
+    width: 48%;
+    padding: 6px 6px 3px;
+    left: -19%;
+  }
+
+  .road span {
+    font-size: 15px;
+  }
+
+  .contents a {
+    padding: 0 min(1.3vw, 14px);
+    gap: min(1.3vw, 14px);
+    font-size: min(1.55rem, 2.4vw);
+  }
+
+  .contents img {
+    width: min(8.5vw, 84px);
+  }
+
+  .spread {
+    padding-left: 0;
+    padding-right: 0;
+    gap: 48px;
+  }
+}
+
+/* Tablets in portrait, mobile portrait, and mobile landscape (single column) */
+@media (max-width: 860px), (max-width: 950px) and (max-height: 500px) {
+  #container {
+    width: 90%;
+    max-width: 650px;
+  }
+
+  header {
+    min-height: 68px;
+  }
+
+  .brand {
+    font-size: 1.6rem;
+    gap: 8px;
+  }
+
+  .brand img {
+    width: 32px;
+  }
+
+  header nav {
+    gap: 18px;
+  }
+
+  header nav a {
+    font-size: 0.9rem;
+  }
+
+  .cover {
+    min-height: auto;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    text-align: center;
+    padding: 36px 0;
+  }
+
+  .intro .tag {
+    text-wrap: balance;
+  }
+
+  .intro .tag::before {
+    display: none;
+  }
+
+  .intro h1 {
+    font-size: min(3.8rem, 18vw);
+    margin: 20px 0 16px;
+  }
+
+  .summary {
+    margin: 0 auto;
+    font-size: 1rem;
+  }
+
+  .prints {
+    /* Records 14 and 18. Codex helped fit the rotated prints on narrow phones. */
+    width: min(230px, 65vw);
+    left: 2%;
+    margin: 12px auto 18px;
+  }
+
+  .prints span {
+    padding-left: 34%;
+    padding-right: 2%;
+    font-size: min(1rem, 5vw);
+  }
+
+  .prints .road {
+    width: 48%;
+    padding: 6px 6px 3px;
+    left: -19%;
+  }
+
+  .road span {
+    padding-left: 0;
+    padding-right: 0;
+    font-size: min(0.85rem, 4.25vw);
+  }
+
+  .contents {
+    display: block;
+    padding: 0;
+  }
+
+  .contents small {
+    font-size: min(0.7rem, 3.5vw);
+  }
+
+  .contents a {
+    padding: 16px 0;
+    gap: min(5vw, 20px);
+    font-size: min(1.6rem, 7vw);
+  }
+
+  .contents a + a {
+    border-top: 1px solid #c8c4b8;
+    border-left: 0;
+  }
+
+  .contents img {
+    width: min(25vw, 96px);
+  }
+
+  .spread {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 36px 0;
+  }
+
+  main > .spread,
+  article > .spread:first-child {
+    min-height: auto;
+  }
+
+  .alternate figure {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  figure {
+    max-width: 380px;
+    padding: 10px 10px 0;
+  }
+
+  figcaption {
+    padding: 8px 4px;
+    font-size: 1.3rem;
+  }
+
+  .story {
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .film-print {
+    margin: 2rem auto 0.5rem;
+  }
+
+  .story h1,
+  .story h2 {
+    font-size: min(2.8rem, 13vw);
+    margin: 18px 0 14px;
+    text-wrap: balance;
+  }
+
+  .story p:not(.tag) {
+    font-size: 1.05rem;
+  }
+
+  .story h1 br,
+  .river-heading h2 br,
+  .river-heading .tag::before {
+    display: none;
+  }
+
+  .river {
+    grid-template-rows: auto;
+    gap: 14px;
+    text-align: center;
+    padding: 24px 0;
+  }
+
+  #river-frame {
+    grid-column: auto;
+    grid-row: auto;
+    max-width: 360px;
+    /* Reserve room for the time buttons without cropping the 3:4 photo. */
+    max-width: clamp(216px, 75svh - 262px, 360px);
+  }
+
+  .river-heading h2 {
+    font-size: min(2.6rem, 8.4vw);
+    text-wrap: balance;
+    margin-top: 10px;
+  }
+
+  .river-controls p {
+    font-size: 1rem;
+    text-wrap: balance;
+  }
+
+  .times,
+  .time-links {
+    margin: 14px auto 8px;
+  }
+
+  .times img {
+    margin-bottom: 7px;
+    aspect-ratio: 1.72;
+  }
+
+  .times button {
+    padding-bottom: 5px;
+  }
+
+  .time-links {
+    justify-content: center;
+  }
+
+  footer {
+    min-height: 82px;
+  }
+}
+
+/* Narrow phones */
+@media (max-width: 560px) {
+  header {
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 14px;
+  }
+
+  header nav {
+    width: 100%;
+    justify-content: space-around;
+    gap: 0;
+  }
+
+  .print-arrow {
+    font-size: 15px;
+  }
+
+  .road .print-arrow {
+    font-size: 13px;
+  }
+
+  footer span {
+    display: none;
+  }
+
+  footer a {
+    font-size: 0.9rem;
+  }
+}
+
+/* Keep the still and time selector together on short phones. */
+@media (max-width: 560px) and (max-height: 710px) {
+  .river {
+    padding: 16px 0;
+    gap: 10px;
+  }
+
+  .river-heading h2 {
+    margin-top: 7px;
+  }
+
+  #river-frame {
+    max-width: clamp(204px, 75svh - 214px, 320px);
+  }
+
+  #river-caption {
+    font-size: clamp(1rem, 3svh, 1.15rem);
+    padding: 6px 0;
+  }
+
+  .times {
+    margin: 10px auto 5px;
+  }
+
+  .times img {
+    aspect-ratio: 2.15;
+    margin-bottom: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prints a,
+  .contents .arrow,
+  a.open {
+    transition: none;
+  }
+
+  .lake:hover {
+    transform: rotate(4deg);
+  }
+
+  .road:hover {
+    transform: rotate(-10deg);
+  }
+
+  a.open:hover,
+  .contents a:hover .arrow {
+    transform: none;
+  }
+}
